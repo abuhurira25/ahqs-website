@@ -1,5 +1,5 @@
 // AHQS Healthcare Service Worker — offline cache for core pages and resources
-const CACHE_NAME = "ahqs-healthcare-v4";
+const CACHE_NAME = "ahqs-healthcare-v5";
 const OFFLINE_URL = "/offline.html";
 
 const CORE_ASSETS = [
@@ -10,6 +10,10 @@ const CORE_ASSETS = [
   "/products.html",
   "/resources.html",
   "/contact.html",
+  "/laboratory-inspection-readiness-toolkit.html",
+  "/privacy.html",
+  "/terms.html",
+  "/assets/ahqs-prelaunch-forms.js",
   "/faq.html",
   "/manifest.json",
   "/favicon.svg",
@@ -42,41 +46,37 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => k.startsWith("ahqs-healthcare-") && k !== CACHE_NAME).map((k) => caches.delete(k))
       );
     })
   );
   self.clients.claim();
 });
 
-// Fetch — cache-first for core assets, network-first for everything else
+// Fetch fresh pages when online. Keep the cached version for offline use.
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-
-  // Only handle GET requests
   if (request.method !== "GET") return;
-
-  // Skip cross-origin requests
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Skip Formspree and analytics
-  if (url.hostname.includes("formspree.io") || url.hostname.includes("google")) return;
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetchPromise = fetch(request)
-        .then((response) => {
-          // Cache successful responses
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone).catch(() => {}));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || fetchPromise;
-    })
-  );
+  async function fetchAndCache() {
+    const response = await fetch(request);
+    if (response.ok) {
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      } catch (_) {}
+    }
+    return response;
+  }
+  if (request.mode === "navigate") {
+    event.respondWith(fetchAndCache().catch(async () =>
+      (await caches.match(request)) || (await caches.match(OFFLINE_URL)) || Response.error()
+    ));
+    return;
+  }
+  event.respondWith(caches.match(request).then((cached) =>
+    cached || fetchAndCache().catch(() => Response.error())
+  ));
 });
