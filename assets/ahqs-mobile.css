@@ -63,3 +63,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* Only the current page is highlighted in the mobile menu */
   .ahqs-mobile-links a[href="resources.html"]:not([aria-current]){color:#29475e!important;font-weight:750!important}
 }
+
+/* Newsletter navigation: visually distinct from the consultation action. */
+.ahqs-site-header .ahqs-primary-nav a.ahqs-subscribe-nav,.ahqs-site-header .ahqs-mobile-links a.ahqs-subscribe-nav{color:#065d62!important;background:#eaf7f7!important;border:1px solid #afd4d6;border-radius:8px;font-weight:850!important}
+.ahqs-site-header .ahqs-primary-nav a.ahqs-subscribe-nav{display:inline-flex;align-items:center;min-height:38px;padding:5px 8px}
+.ahqs-site-header a.ahqs-subscribe-nav:hover{background:#d9eeee!important}
+.ahqs-site-header a.ahqs-subscribe-nav:focus-visible{outline:2px solid #065d62;outline-offset:2px}
+@media(max-width:1140px) and (min-width:901px){.ahqs-site-header .ahqs-primary-nav{gap:10px!important;font-size:.8rem!important}}
+@media(max-width:900px){.ahqs-site-header .ahqs-mobile-menu .ahqs-mobile-links{max-height:calc(100vh - 6.5rem);max-height:calc(100dvh - 6.5rem);overflow-y:auto;overscroll-behavior:contain}}

@@ -1,4 +1,13 @@
 (function(){
+  // Keep the newsletter one tap away in the shared navigation.
+  document.querySelectorAll('.ahqs-primary-nav,.ahqs-mobile-links').forEach(function(menu){
+    if(menu.querySelector('.ahqs-subscribe-nav'))return;
+    var link=document.createElement('a');
+    link.className='ahqs-subscribe-nav';
+    link.href='/accreditation-intelligence.html?view=subscribe-live#subscribe';
+    link.textContent='Subscribe';
+    menu.insertBefore(link,menu.classList.contains('ahqs-mobile-links')?menu.firstElementChild:menu.querySelector('.ahqs-nav-cta'));
+  });
   // Mark the current page in the navigation
   try{
     var path=location.pathname.replace(/\/+$/,'/');var file=path.split('/').pop()||'index.html';
