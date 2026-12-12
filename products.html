@@ -561,15 +561,20 @@ body{font-size:16px;line-height:1.68;text-rendering:optimizeLegibility;-webkit-f
 .ahqs-product-tag.bestseller{background:#fff5da;color:#d8a72b}
 .ahqs-product-tag.bundle{background:#eef5ff;color:#1e5fa8}
 .ahqs-product-disclaimer{font-size:11px;color:#667789;margin-top:8px;line-height:1.4}
-.ahqs-bundle-card{grid-column:span 3;background:linear-gradient(135deg,#071f3b,#0c3560);color:#fff;border-radius:22px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:8px}
-.ahqs-bundle-card h3{font-size:24px;margin:0 0 8px;color:#fff}
-.ahqs-bundle-card p{margin:0;color:#d4e2eb;font-size:15px;line-height:1.6}
-.ahqs-bundle-card .ahqs-bundle-features{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.ahqs-bundle-card .ahqs-bundle-features li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:#d4e2eb}
-.ahqs-bundle-card .ahqs-product-price{color:#f0cb67;font-size:32px}
-.ahqs-bundle-card .ahqs-product-price small{color:#d4e2eb}
-.ahqs-bundle-cta{display:inline-block;padding:16px 32px;border-radius:12px;background:linear-gradient(135deg,#d8a72b,#f0cb67);color:#071f3b;font-weight:900;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 28px rgba(216,167,43,.25);transition:.2s}
-.ahqs-bundle-cta:hover{transform:translateY(-1px)}
+/* Keep the full bundle distinct from the dark shop canvas. */
+#full-accreditation-readiness-bundle{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);align-items:center;gap:clamp(16px,3vw,32px);padding:clamp(18px,4vw,36px);scroll-margin-top:110px;margin-top:8px;background:#fffdf5;border:1px solid #e6c777;border-top:4px solid #e6b744;border-radius:22px;color:#071f3b}
+#full-accreditation-readiness-bundle .ahqs-bundle-tag{display:inline-block;margin:0 0 10px;padding:4px 10px;background:#fff0c9;color:#533800;border:1px solid #e8cc82;border-radius:6px;font-size:.78rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+#full-accreditation-readiness-bundle h3{margin:0 0 8px;color:#071f3b;font-size:clamp(1.42rem,3.5vw,2rem);line-height:1.2}
+#full-accreditation-readiness-bundle p{margin:0;color:#2c475e;font-size:.97rem;line-height:1.52}
+#full-accreditation-readiness-bundle .ahqs-bundle-features{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+#full-accreditation-readiness-bundle .ahqs-bundle-features li{display:grid;grid-template-columns:11px minmax(0,1fr);align-items:start;gap:8px;color:#102c44;font-size:.9rem;font-weight:650;line-height:1.38}
+#full-accreditation-readiness-bundle .ahqs-bundle-features li:before{content:"";width:6px;height:10px;margin:2px 0 0 2px;border:solid #096761;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#full-accreditation-readiness-bundle .ahqs-bundle-buy{min-width:0;display:grid;gap:9px;padding:14px;background:#fff8e6;border:1px solid #ead5a0;border-radius:14px;text-align:center}
+#full-accreditation-readiness-bundle a.shop-launch-cta:any-link{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:12px 14px;border:1px solid #bd850b;border-radius:10px;background-color:#f0cb67!important;color:#071f3b!important;text-align:center;font-size:1rem;font-weight:900;line-height:1.25;text-decoration:none!important}
+#full-accreditation-readiness-bundle a.shop-launch-cta:hover{background-color:#f8d985!important;color:#071f3b!important}
+#full-accreditation-readiness-bundle a.shop-launch-cta:focus-visible{outline:3px solid #075e63!important;outline-offset:3px}
+#full-accreditation-readiness-bundle #accreditation-bundle-note{font-size:.84rem}
+@media(max-width:760px){#full-accreditation-readiness-bundle{grid-template-columns:minmax(0,1fr)}}
 .ahqs-how-it-works{max-width:1100px;margin:40px auto;padding:0 24px}
 .ahqs-how-it-works h2{text-align:center;color:#071f3b;font-size:28px;margin:0 0 24px}
 .ahqs-how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -582,8 +587,8 @@ body{font-size:16px;line-height:1.68;text-rendering:optimizeLegibility;-webkit-f
 .ahqs-faq details{background:#f5f8fa;border:1px solid #dce6eb;border-radius:14px;padding:18px 22px;margin-bottom:12px}
 .ahqs-faq details summary{font-weight:800;color:#071f3b;cursor:pointer;font-size:15px}
 .ahqs-faq details p{margin:8px 0 0;color:#667789;font-size:14px;line-height:1.6}
-@media(max-width:900px){.ahqs-product-grid{grid-template-columns:1fr 1fr}.ahqs-free-card{grid-template-columns:1fr}.ahqs-bundle-card{grid-column:span 2;grid-template-columns:1fr}.ahqs-how-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.ahqs-product-grid{grid-template-columns:1fr}.ahqs-bundle-card{grid-column:span 1}.ahqs-how-steps{grid-template-columns:1fr}.ahqs-product-footer{flex-direction:column;align-items:stretch}}
+@media(max-width:900px){.ahqs-product-grid{grid-template-columns:1fr 1fr}.ahqs-free-card{grid-template-columns:1fr}.ahqs-how-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.ahqs-product-grid{grid-template-columns:1fr}.ahqs-how-steps{grid-template-columns:1fr}.ahqs-product-footer{flex-direction:column;align-items:stretch}}
 </style>
 
 <div class="ahqs-disclaimer-banner">
@@ -755,8 +760,9 @@ body{font-size:16px;line-height:1.68;text-rendering:optimizeLegibility;-webkit-f
 </div>
 
 <!-- BUNDLE -->
-<div class="ahqs-bundle-card" id="full-accreditation-readiness-bundle" style="scroll-margin-top:110px">
+<div class="ahqs-bundle-card" id="full-accreditation-readiness-bundle">
 <div>
+<span class="ahqs-bundle-tag">Five-Toolkit Collection</span>
 <h3>Full Accreditation Readiness Bundle</h3>
 <p>Five AHQS toolkits plus the editable APIS Accreditation Command Center and implementation guide.</p>
 <ul class="ahqs-bundle-features">
@@ -767,9 +773,9 @@ body{font-size:16px;line-height:1.68;text-rendering:optimizeLegibility;-webkit-f
 <li>AHQS Transfusion Service Quality Toolkit</li>
 </ul>
 </div>
-<div style="text-align:center">
+<div class="ahqs-bundle-buy">
 <a class="shop-launch-cta" data-ahqs-checkout="full-accreditation-readiness-bundle" href="https://payhip.com/b/HltUF" aria-describedby="accreditation-bundle-note">Buy Full Bundle · US$399</a>
-<p id="accreditation-bundle-note" style="margin-top:8px;color:#fff;font-size:14px">One-time purchase. Payhip delivers the ZIP after checkout.</p>
+<p id="accreditation-bundle-note">One-time purchase. Payhip delivers the ZIP after checkout.</p>
 </div>
 </div>
 
