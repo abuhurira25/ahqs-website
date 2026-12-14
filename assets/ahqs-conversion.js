@@ -99,52 +99,13 @@
     });
   });
 
-  // ===== NEWSLETTER SIGNUP =====
+  // ===== LEGACY NEWSLETTER FORM FALLBACK =====
+  // Stale pages may still render the old form. Send visitors to the confirmed
+  // signup flow without sending the typed email to the old endpoint or analytics.
   document.querySelectorAll('.ahqs-newsletter-form').forEach(function(form) {
     form.addEventListener('submit', function(e) {
       e.preventDefault();
-      var email = (form.querySelector('[name="email"]') || {}).value || '';
-      if (!email) { alert('Please enter your email address.'); return; }
-
-      var formData = new FormData();
-      formData.append('email', email);
-      formData.append('_subject', 'AHQS Newsletter Signup');
-      formData.append('source_page', window.location.pathname);
-
-      var endpoint = form.getAttribute('data-formspree-endpoint') || 'https://formspree.io/f/mnpjjdzo';
-
-      var btn = form.querySelector('button');
-      if (btn) { btn.textContent = 'Subscribing...'; btn.disabled = true; }
-
-      fetch(endpoint, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      })
-      .then(function(response) {
-        if (response.ok) {
-          send('newsletter_signup', { link_text: email });
-          if (btn) { btn.textContent = 'Subscribed!'; btn.disabled = true; }
-          var input = form.querySelector('input');
-          if (input) { input.value = ''; input.placeholder = 'You are subscribed!'; }
-        } else {
-          throw new Error('Newsletter signup failed');
-        }
-      })
-      .catch(function(err) {
-        // Fallback to mailto
-        var subject = encodeURIComponent('AHQS Newsletter Signup');
-        var body = encodeURIComponent('Please add me to the AHQS newsletter list.\n\nEmail: ' + email);
-        var mailto = 'mailto:info@ahqshealthcare.com?subject=' + subject + '&body=' + body;
-        if (btn) { btn.textContent = 'Subscribed!'; btn.disabled = true; }
-        var input = form.querySelector('input');
-        if (input) { input.value = ''; input.placeholder = 'You are subscribed!'; }
-        send('newsletter_signup', { link_text: email, fallback: 'mailto' });
-        window.location.href = mailto;
-      })
-      .finally(function() {
-        if (btn && btn.textContent !== 'Subscribed!') { btn.textContent = 'Subscribe'; btn.disabled = false; }
-      });
+      window.location.assign('/accreditation-intelligence.html#subscribe');
     });
   });
 
