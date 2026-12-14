@@ -1,5 +1,5 @@
 // AHQS Healthcare Service Worker — offline cache for core pages and resources
-const CACHE_NAME = "ahqs-healthcare-v5";
+const CACHE_NAME = "ahqs-healthcare-v6";
 const OFFLINE_URL = "/offline.html";
 
 const CORE_ASSETS = [
@@ -19,11 +19,6 @@ const CORE_ASSETS = [
   "/favicon.svg",
   "/ahqs-official-logo-hd.png",
   "/downloads/free-resources/ahqs-audit-tool-template.xlsx",
-  "/downloads/free-resources/ahqs-risk-register-template.xlsx",
-  "/downloads/free-resources/ahqs-capa-tracking-template.xlsx",
-  "/downloads/free-resources/ahqs-quality-indicator-dashboard.xlsx",
-  "/downloads/free-resources/ahqs-document-control-register.xlsx",
-  "/downloads/free-resources/ahqs-competency-assessment-form.xlsx",
   "/assets/ahqs-conversion.css",
   "/assets/ahqs-conversion.js",
   "/assets/ahqs-mobile.css",
