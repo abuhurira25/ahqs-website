@@ -1,5 +1,5 @@
 // AHQS Healthcare Service Worker — offline cache for core pages and resources
-const CACHE_NAME = "ahqs-healthcare-v6";
+const CACHE_NAME = "ahqs-healthcare-v7";
 const OFFLINE_URL = "/offline.html";
 
 const CORE_ASSETS = [
