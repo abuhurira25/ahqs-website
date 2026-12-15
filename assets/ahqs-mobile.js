@@ -12,6 +12,7 @@
   try{
     var path=location.pathname.replace(/\/+$/,'/');var file=path.split('/').pop()||'index.html';
     document.querySelectorAll('.ahqs-primary-nav a,.ahqs-mobile-links a').forEach(function(a){
+      if(a.textContent.trim()==='Gap Assessment Radar')a.textContent='Gap Assessment';
       if(a.classList.contains('ahqs-nav-cta'))return;
       var h=(a.getAttribute('href')||'').split('#')[0];if(h==='/'||h==='')h='index.html';
       if(h.split('/').pop()===file)a.setAttribute('aria-current','page');
