@@ -151,3 +151,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce) {
   .ahqs-site-header :is(.ahqs-primary-nav, .ahqs-mobile-links) > a { transition: none; }
 }
+
+/* One clean brand header; contact details stay in the footer. */
+.ahqs-site-header {
+  background: linear-gradient(102deg,#f1f9f8 0%,#fff 45%,#fffcf2 100%) !important;
+  border-top: 0 !important;
+  box-shadow: inset 0 3px 0 #0d6b70, 0 4px 15px rgba(12,46,62,.06);
+}
+.ahqs-site-header .ahqs-header-inner {
+  padding-top: 13px;
+  padding-bottom: 11px;
+}
+@media (min-width:901px) {
+  .ahqs-site-header .ahqs-header-inner { min-height: 84px; }
+  .ahqs-site-header .ahqs-primary-nav > a { min-height: 46px; }
+}
+@media (min-width:1121px) {
+  .ahqs-site-header .ahqs-header-inner { gap: 24px !important; }
+}
