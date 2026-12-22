@@ -22,7 +22,8 @@
     var contact=Array.from(menu.querySelectorAll('a')).find(function(a){return a.textContent.trim()==='Contact';});
     menu.insertBefore(link,contact?contact.nextSibling:menu.querySelector('.ahqs-nav-cta'));
     if(menu.classList.contains('ahqs-primary-nav')){
-      menu.style.flexWrap='wrap';
+      menu.style.setProperty('flex-wrap','wrap','important');
+      menu.style.setProperty('min-width','0','important');
       menu.style.justifyContent='flex-end';
     }
   });
@@ -36,6 +37,7 @@
     if(hero&&!hero.querySelector('a[href="/reviews.html"]')){
       var link=reviewLink();
       link.className='game-shop-cta';
+      link.style.cssText='display:inline-block;background:#f3ce6b;color:#0b263c;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;';
       var prompt=document.createElement('p');
       prompt.style.marginTop='16px';
       prompt.appendChild(document.createTextNode('Used our tools or services? Share your honest feedback. '));
