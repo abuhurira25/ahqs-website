@@ -68,3 +68,38 @@
   if(document.body)document.body.appendChild(b);
   window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>900)},{passive:true});
 })();
+
+// AHQS public marketing pages only: keep the Gabster widget away from
+// payment, account, feedback and interactive assessment pages.
+(function () {
+  if (location.hostname !== 'ahqshealthcare.com') return;
+  var publicPaths = [
+    '/', '/index.html', '/about.html', '/services.html', '/products.html',
+    '/faq.html', '/experience-outcomes.html',
+    '/aabb-transfusion-medicine-consulting.html',
+    '/aabb-transfusion-service-audit-preparation.html',
+    '/cap-accreditation-consulting.html', '/cap-accreditation-landing.html',
+    '/cap-laboratory-inspection-readiness-guide.html', '/clinical-audit-consulting.html',
+    '/healthcare-excellence-consulting.html', '/healthcare-quality-consulting.html',
+    '/hospital-accreditation-consulting.html', '/hospital-accreditation-readiness-guide.html',
+    '/iso-15189-consulting.html', '/iso-15189-consulting-landing.html',
+    '/iso-15189-gap-analysis-checklist.html', '/jci-accreditation-consulting.html',
+    '/jci-accreditation-landing.html', '/laboratory-capa-root-cause-analysis.html',
+    '/laboratory-inspection-readiness-common-gaps.html',
+    '/laboratory-inspection-readiness-toolkit.html', '/laboratory-quality-management.html',
+    '/patient-safety-risk-management.html'
+  ];
+  if (publicPaths.indexOf(location.pathname) === -1) return;
+  function loadGabster() {
+    if (!document.body || document.querySelector('script[data-gabster-widget]')) return;
+    var script = document.createElement('script');
+    script.setAttribute('data-gabster-widget', '');
+    script.setAttribute('data-embed-type', 'widget');
+    script.src = 'https://widget.gabster.ai/loader?cbid=6b2af54d5ef6cd8574600b0c';
+    script.async = true;
+    script.referrerPolicy = 'strict-origin';
+    document.body.appendChild(script);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadGabster, {once:true});
+  else loadGabster();
+})();
