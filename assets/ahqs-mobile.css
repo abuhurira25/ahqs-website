@@ -169,3 +169,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (min-width:1121px) {
   .ahqs-site-header .ahqs-header-inner { gap: 24px !important; }
 }
+
+/* AI Solutions keeps the primary toolbar compact; use the normal menu at tablet widths. */
+.ahqs-site-header .ahqs-primary-nav{gap:13px!important;flex-wrap:nowrap!important}
+.ahqs-site-header .ahqs-primary-nav a.ahqs-ai-nav{color:#087b70!important;font-weight:900!important}
+@media(max-width:1180px){
+  .ahqs-site-header .ahqs-primary-nav{display:none!important}
+  .ahqs-site-header .ahqs-mobile-menu{display:block!important}
+  .ahqs-site-header .ahqs-header-inner{gap:10px!important;min-height:68px}
+  .ahqs-site-header .ahqs-quick-signin{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;flex:none;white-space:nowrap;padding:0 11px;border:1px solid #0f6067;border-radius:10px;background:#0f6067;color:#fff!important;text-decoration:none!important;font-size:.85rem;font-weight:800}
+}

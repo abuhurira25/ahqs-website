@@ -1,35 +1,22 @@
 (function(){
-  // Keep the newsletter one tap away in the shared navigation.
+  // Keep the primary menu compact: AI Solutions is a platform category, not an extra product tab.
+  function makeLink(path,label,className){var link=document.createElement('a');link.href=path;link.textContent=label;if(className)link.className=className;return link;}
+  function reviewLink(){return makeLink('/reviews.html','Leave a Review');}
   document.querySelectorAll('.ahqs-primary-nav,.ahqs-mobile-links').forEach(function(menu){
-    if(menu.querySelector('.ahqs-subscribe-nav'))return;
-    var link=document.createElement('a');
-    link.className='ahqs-subscribe-nav';
-    link.href='/accreditation-intelligence.html?view=subscribe-live#subscribe';
-    link.textContent='Subscribe';
-    menu.insertBefore(link,menu.classList.contains('ahqs-mobile-links')?menu.firstElementChild:menu.querySelector('.ahqs-nav-cta'));
-  });
-  // Make the public customer review page discoverable without sign-in.
-  function reviewLink(){
-    var link=document.createElement('a');
-    link.href='/reviews.html';
-    link.textContent='Leave a Review';
-    return link;
-  }
-  document.querySelectorAll('.ahqs-primary-nav,.ahqs-mobile-links').forEach(function(menu){
-    if(menu.querySelector('a[href="/reviews.html"],a[href="reviews.html"]'))return;
-    var link=reviewLink();
-    link.className='ahqs-review-nav';
-    var contact=Array.from(menu.querySelectorAll('a')).find(function(a){return a.textContent.trim()==='Contact';});
-    menu.insertBefore(link,contact?contact.nextSibling:menu.querySelector('.ahqs-nav-cta'));
-    if(menu.classList.contains('ahqs-primary-nav')){
-      menu.style.setProperty('flex-wrap','wrap','important');
-      menu.style.setProperty('min-width','0','important');
-      menu.style.justifyContent='flex-end';
+    Array.from(menu.querySelectorAll('a')).forEach(function(a){var text=a.textContent.trim();if(text==='FAQ'||text==='Subscribe'||text==='Leave a Review')a.remove();});
+    var ai=menu.querySelector('a[href="/ai-solutions.html"],a[href="ai-solutions.html"]');
+    if(!ai){
+      ai=makeLink('/ai-solutions.html','AI Solutions','ahqs-ai-nav');
+      var services=Array.from(menu.querySelectorAll('a')).find(function(a){return a.textContent.trim()==='Services';});
+      menu.insertBefore(ai,services?services.nextSibling:menu.querySelector('.ahqs-nav-cta'));
     }
   });
   document.querySelectorAll('footer h4').forEach(function(heading){
     if(heading.textContent.trim()!=='Company')return;
     var group=heading.parentElement;
+    if(!group.querySelector('a[href="/ai-solutions.html"],a[href="ai-solutions.html"]'))group.appendChild(makeLink('/ai-solutions.html','AI Solutions'));
+    if(!group.querySelector('a[href="/faq.html"],a[href="faq.html"]'))group.appendChild(makeLink('/faq.html','FAQ'));
+    if(!Array.from(group.querySelectorAll('a')).some(function(a){return a.textContent.trim()==='Subscribe';}))group.appendChild(makeLink('/accreditation-intelligence.html?view=subscribe-live#subscribe','Subscribe'));
     if(!group.querySelector('a[href="/reviews.html"],a[href="reviews.html"]'))group.appendChild(reviewLink());
   });
   if(location.pathname.split('/').pop()==='products.html'){
