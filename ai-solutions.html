@@ -30,19 +30,64 @@
 @media(max-width:820px){.ai-hero-grid,.ai-two,.ai-demo-grid,.ai-end-grid{grid-template-columns:1fr}.ai-hero-grid{gap:30px}.ai-wrap{width:calc(100% - 32px)}.ai-hero{padding:36px 0}.ai-section{padding:40px 0}.ai-card{padding:20px}.ai-end .ai-cta{justify-content:flex-start}.ai-diagram{padding:18px}.ai-cta .ai-btn{flex:1;min-width:140px}.ai-hero .ai-lead{font-size:17px}.ai-end{padding:36px 0}.ai-path strong{font-size:16px}.ai-motor{width:130px;height:130px}.ai-motor strong{font-size:39px}.ai-pills span{font-size:14px}}
 @media(max-width:390px){.ai-cta{display:grid;grid-template-columns:1fr}.ai-cta .ai-btn{width:100%}.ai-wrap{width:calc(100% - 26px)}.ai-diagram{padding:15px}.ai-path{padding:12px 7px}.ai-hero h1{font-size:44px}.ahqs-header-inner{gap:6px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Campaign identity: same worn stethoscope, bold glowing heading and 3D workflow as promotional artwork. */
+.ai-hero{padding:30px 0 54px;background:radial-gradient(ellipse at 50% 3%,#f2f9f5 0,transparent 54%),#f8fbfa;color:#19384c}
+.ai-brandline{display:flex;align-items:center;gap:20px;justify-content:space-between;margin:0 auto 2px;max-width:1160px}
+.ai-hero .ai-brandline .ai-eyebrow{flex:1;padding:12px 20px;border:1px solid #31b7a8;border-radius:14px;background:#0a3046;color:#c8fff0;font-size:clamp(14px,1.75vw,23px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 12px #63e9ce99;box-shadow:0 0 17px #45bba52c}
+.ai-brandline img{width:145px;height:auto;flex:none;object-fit:contain}
+.ai-wordmark{position:relative;max-width:1100px;min-width:0;margin:0 auto;aspect-ratio:1280 / 380;display:flex;align-items:center;justify-content:center;text-align:center}
+.ai-stethoscope{position:absolute;inset:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 7px 8px #092d4420)}
+.ai-identity-copy{position:relative;z-index:1;width:72%;padding-top:3%}
+.ai-hero h1{font-size:clamp(44px,6.25vw,76px);line-height:1.05;letter-spacing:-.038em;color:#10294b;max-width:none;margin:0;white-space:nowrap}
+.ai-hero h1 span{display:inline;color:#0e776d}
+.ai-tool{display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:7px;background:#082e45;border:1px solid #20b7a8;border-radius:30px;padding:6px 14px;color:#fff;font-weight:900;line-height:1.24;margin:10px auto 0;text-transform:uppercase;max-width:100%;font-size:clamp(13px,1.7vw,24px)}
+.ai-tool span{font-size:.75em;color:#a7ffea;font-weight:900}.ai-tool strong{color:#fff;font-weight:900}
+.ai-hero .ai-benefit{font-size:clamp(19px,2.7vw,33px);color:#10294b;font-weight:800;line-height:1.34;margin:12px auto 0}
+.ai-hero .ai-benefit span{color:#0e776d}
+.ai-hook{font-size:clamp(16px,2vw,22px);text-align:center;color:#425b6b;margin:0 auto 12px;max-width:850px}
+.ai-main-cta{justify-content:center;margin-top:14px}
+.ai-hero .ai-btn{background:#0d776e;color:#fff;border-radius:10px;box-shadow:0 8px 22px #0b807438}
+.ai-hero .ai-btn.alt{background:white;color:#123650;border:1px solid #b3d5d1;box-shadow:none}
+.ai-hero .ai-note{text-align:center;color:#506a75;max-width:850px;margin:12px auto 24px;font-size:14px}
+.ai-hero .ai-diagram{background:radial-gradient(ellipse at 50% 25%,#1b5b5c 0,transparent 68%),linear-gradient(130deg,#0b253f,#0d3444);padding:24px 30px;box-shadow:0 20px 45px #183c5329;border-color:#286b76;max-width:1100px;margin:0 auto;border-radius:24px}
+.ai-diagram-title{text-align:left;color:#b4f7e9;font-weight:900;font-size:15px;letter-spacing:.04em}
+.ai-diagram-flow{display:grid;grid-template-columns:1fr .92fr 1fr;gap:24px;align-items:center;margin:20px 0}
+.ai-paths{grid-template-columns:1fr;gap:14px;margin-top:0}
+.ai-path{background:linear-gradient(158deg,#20536a,#10394d 65%,#0a2438);border:1px solid #6adbc0;border-top:3px solid #a5f0dc;padding:16px;text-align:left;border-radius:14px;box-shadow:3px 7px 0 #072438,5px 12px 15px #001c2c7a}
+.ai-path strong{font-size:22px}.ai-path b{font-size:14px}
+.ai-analysis{text-align:center;color:#d0fdf0}.ai-analysis>b{display:block;font-size:18px;text-transform:uppercase;line-height:1.25}
+.ai-motor{width:clamp(130px,15vw,175px);height:clamp(130px,15vw,175px);margin:14px auto 3px;box-shadow:0 0 0 6px #3cae9d42,0 15px 0 #0a2439,0 25px 35px #001a2780,0 0 35px #54e4c046}
+.ai-results{background:linear-gradient(145deg,#f5fffc,#d3eee8);border:1px solid #a7dfcf;border-top:3px solid #ffffff;box-shadow:3px 7px 0 #9dbcb7,6px 11px 0 #628a8a,9px 14px 22px #07252f80;padding:20px;border-radius:14px}
+.ai-results b{font-size:19px;color:#0d625a}.ai-results span{font-size:16px;font-weight:700;line-height:1.35}
+.ai-diagram-foot{text-align:center;color:#d5f9ef;font-size:15px;font-weight:800;margin-top:23px}
+@media(max-width:900px){.ai-brandline img{width:112px}.ai-diagram-flow{gap:16px}.ai-hero .ai-diagram{padding:20px}.ai-results{padding:14px}.ai-results span{font-size:14px}.ai-path strong{font-size:18px}.ai-analysis>b{font-size:15px}}
+@media(max-width:650px){
+ .ai-hero{padding:18px 0 35px}.ai-brandline{gap:9px;align-items:center;margin-bottom:8px}.ai-brandline img{width:76px}.ai-hero .ai-brandline .ai-eyebrow{font-size:14px;padding:9px 11px;line-height:1.25;letter-spacing:.02em}
+ .ai-wordmark{display:block;aspect-ratio:auto;padding-top:0}.ai-stethoscope{width:100%;height:auto}.ai-identity-copy{width:100%;padding-top:0}.ai-hero h1{font-size:clamp(28px,7.5vw,45px);letter-spacing:-.04em;line-height:1.05;white-space:normal;width:70%;height:clamp(85px,27vw,174px);display:flex;align-items:center;justify-content:center;gap:.12em;flex-wrap:wrap;align-content:center;margin:0 auto;padding:10px 0 0}.ai-hero h1 span{display:inline}
+ .ai-tool{font-size:17px;line-height:1.3;border-radius:12px;padding:7px 10px;gap:4px;margin-top:9px}.ai-tool span{font-size:12px}.ai-hero .ai-benefit{font-size:21px;margin-top:13px;line-height:1.3}
+ .ai-hook{font-size:16px;margin:14px auto 0}.ai-main-cta{gap:8px}.ai-main-cta .ai-btn{font-size:15px}.ai-hero .ai-note{font-size:13px;margin:12px auto 20px}
+ .ai-diagram-flow{grid-template-columns:1fr;gap:24px;margin:16px 0}.ai-paths{grid-template-columns:1fr 1fr;gap:9px}.ai-path{padding:12px 9px;text-align:center}.ai-path b{font-size:12px}.ai-path strong{font-size:17px}.ai-analysis>b{font-size:15px}.ai-motor{width:124px;height:124px}.ai-motor strong{font-size:37px}.ai-results{padding:14px}.ai-results span{font-size:16px}.ai-hero .ai-diagram{padding:17px 14px}.ai-diagram-foot{font-size:13px;margin-top:16px}
+}
+@media(max-width:390px){.ai-hero .ai-brandline .ai-eyebrow{font-size:12px}.ai-brandline img{width:64px}.ai-hero h1{font-size:clamp(26px,7.5vw,31px);width:73%}.ai-tool{font-size:14px}.ai-tool span{font-size:11px}.ai-hero .ai-benefit{font-size:19px}}
 </style><link rel="stylesheet" href="/assets/ahqs-mobile.css"></head><body><header class="ahqs-site-header"><div class="ahqs-shell ahqs-header-inner"><a aria-label="AHQS — Accelerate Healthcare Quality Solutions, home" class="ahqs-brand-home" href="/"><span aria-hidden="true" class="ahqs-mark">AHQS</span><span aria-hidden="true" class="ahqs-brand-tagline">Accelerate Healthcare Quality Solutions</span></a><nav aria-label="Primary navigation" class="ahqs-primary-nav"><a href="/">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="/ai-solutions.html" class="ahqs-ai-nav" aria-current="page">AI Solutions</a><a href="products.html">E-Shop</a><a href="resources.html">Gap Assessment</a><a href="contact.html">Contact</a><a class="ahqs-account-nav" href="https://members.ahqshealthcare.com/" aria-label="Sign In to My AHQS">Sign In</a><a class="ahqs-nav-cta" href="contact.html#book-consultation">Free 20-Min Consultation</a></nav><a class="ahqs-quick-signin" href="https://members.ahqshealthcare.com/" aria-label="Sign In to My AHQS">Sign In</a><details class="ahqs-mobile-menu"><summary aria-label="Open site navigation">Menu</summary><div class="ahqs-mobile-links"><a class="ahqs-account-nav" href="https://my-ahqs-pilot.abuhurira25.workers.dev/create-account" aria-label="Sign Up for My AHQS">Sign Up</a><a href="/">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="/ai-solutions.html" class="ahqs-ai-nav" aria-current="page">AI Solutions</a><a href="products.html">E-Shop</a><a href="resources.html">Gap Assessment</a><a href="contact.html">Contact</a><a class="ahqs-nav-cta" href="contact.html#book-consultation">Free 20-Min Consultation</a></div></details></div></header>
 <main id="main-content">
-<section class="ai-hero"><div class="ai-wrap ai-hero-grid"><div>
-<div class="ai-eyebrow">AHQS / AI-Powered Quality Solutions</div>
+<section class="ai-hero"><div class="ai-wrap">
+<div class="ai-brandline"><div class="ai-eyebrow">AHQS / AI-POWERED QUALITY INTELLIGENCE</div><img src="/ahqs-official-logo-hd.png" alt="AHQS Accelerate Healthcare Quality Solutions" width="176" height="104"></div>
+<div class="ai-wordmark"><img class="ai-stethoscope" src="/assets/ahqs-action-plan-doctor-stethoscope.webp" alt="" width="1280" height="380" fetchpriority="high"><div class="ai-identity-copy">
 <h1>Action Plan <span>Doctor</span></h1>
-<p class="ai-benefit">Identify probable root causes.<br>Create or strengthen action plans.</p>
-<p class="ai-lead">Struggling to develop a system-oriented action plan? Not confident your existing actions will prevent recurrence? Meet AHQS's flagship AI-assisted quality decision-support tool.</p>
-<div class="ai-cta"><a class="ai-btn" href="/contact.html?service=action-plan-doctor#ahqs-inquiry-form">Request a demo</a><a class="ai-btn alt" href="#doctor-demo">See how it works</a></div>
+<div class="ai-tool"><span>Your powerful</span> <strong>AI-driven quality tool</strong></div>
+<p class="ai-benefit">Identify probable root causes.<br><span>Create or strengthen action plans.</span></p>
+</div></div>
+<p class="ai-hook">Struggling to build a plan? Worried it won’t prevent recurrence?</p>
+<div class="ai-cta ai-main-cta"><a class="ai-btn" href="/contact.html?service=action-plan-doctor#ahqs-inquiry-form">Request a demo</a><a class="ai-btn alt" href="#doctor-demo">See how it works</a></div>
 <p class="ai-note">For healthcare quality leaders and professionals. Guided demonstrations use synthetic or de-identified, non-confidential examples only. Qualified professional review is essential.</p>
-</div><aside class="ai-diagram" aria-label="Conceptual diagram showing the Action Plan Doctor's two pathways">
-<div class="ai-diagram-title">What the Doctor does</div><div class="ai-paths"><div class="ai-path"><b>Generate</b><strong>Your quality gap</strong></div><div class="ai-path"><b>Evaluate</b><strong>Your existing plan</strong></div></div>
-<div class="ai-motor"><strong>RCA²</strong><small>AI ANALYSIS</small></div>
-<div class="ai-results"><b>Doctor’s output</b><span>Probable system root cause</span><span>Stronger, SMART action plans</span><span>Pilot and sustainability recommendations</span></div>
+<aside class="ai-diagram" aria-label="Conceptual diagram showing the Action Plan Doctor's two pathways">
+<div class="ai-diagram-title">What the Action Plan Doctor does</div>
+<div class="ai-diagram-flow"><div class="ai-paths"><div class="ai-path"><b>01 / Generate</b><strong>Your quality gap</strong></div><div class="ai-path"><b>02 / Evaluate</b><strong>Your existing plan</strong></div></div>
+<div class="ai-analysis"><b>Action Plan Doctor</b><div class="ai-motor"><strong>RCA²</strong><small>AI ANALYSIS</small></div></div>
+<div class="ai-results"><b>Doctor’s output</b><span>Probable system root cause</span><span>Stronger, SMART action plans</span><span>Pilot and sustainability recommendations</span></div></div>
+<div class="ai-diagram-foot">RCA²-informed analysis · System controls · Measurable actions</div>
 </aside></div></section>
 <section class="ai-section"><div class="ai-wrap"><div class="ai-eyebrow">Two workflows. One powerful purpose.</div><h2>Build the right action plan. Or challenge the one you already have.</h2><p class="intro">The Doctor supports system-oriented thinking, not simply a completed report.</p><div class="ai-two">
 <article class="ai-card"><div class="ai-icon" aria-hidden="true">+</div><h3>Generate a new action plan</h3><p>Describe a quality-system gap. Use a structured, issue-specific intake to support identification of the probable system root cause.</p><ul><li>Explore root-cause hypotheses and verification questions.</li><li>Generate immediate, corrective and preventive action recommendations.</li><li>Define responsible roles, deadlines, measures, pilot criteria and sustainability checks.</li></ul></article>
